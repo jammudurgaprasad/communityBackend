@@ -1,0 +1,518 @@
+{
+  "info": {
+    "name": "Gatherly - Event Management and Local Discovery API",
+    "description": "Complete REST API collection for Gatherly Event Management & Discovery Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orgToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Login as User (Rahul Sharma)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"rahul.sharma@example.com\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Login as Organization (TechCorp)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"contact@techcorp.example.com\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Users",
+      "item": [
+        {
+          "name": "Register New User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Vikram\",\n  \"lastName\": \"Singh\",\n  \"emailId\": \"vikram.singh@example.com\",\n  \"phoneNumber\": \"9876543299\",\n  \"password\": \"Password@123\",\n  \"address\": \"Jubilee Hills, Hyderabad\",\n  \"profilePic\": \"https://example.com/vikram.jpg\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/register", "host": ["{{baseUrl}}"], "path": ["api", "users", "register"] }
+          }
+        },
+        {
+          "name": "Get Current User Profile (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/me", "host": ["{{baseUrl}}"], "path": ["api", "users", "me"] }
+          }
+        },
+        {
+          "name": "Update Current User Profile (/me)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Rahul\",\n  \"lastName\": \"Sharma\",\n  \"phoneNumber\": \"9876543210\",\n  \"address\": \"Madhapur, Hyderabad\",\n  \"profilePic\": \"https://example.com/profiles/rahul-new.jpg\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/me", "host": ["{{baseUrl}}"], "path": ["api", "users", "me"] }
+          }
+        },
+        {
+          "name": "Change Password (/me/password)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Password@123\",\n  \"newPassword\": \"NewPassword@123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/me/password", "host": ["{{baseUrl}}"], "path": ["api", "users", "me", "password"] }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/101", "host": ["{{baseUrl}}"], "path": ["api", "users", "101"] }
+          }
+        },
+        {
+          "name": "Get All Users (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "Delete User (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/106", "host": ["{{baseUrl}}"], "path": ["api", "users", "106"] }
+          }
+        },
+        {
+          "name": "Get User Registrations (/me/registrations)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/me/registrations", "host": ["{{baseUrl}}"], "path": ["api", "users", "me", "registrations"] }
+          }
+        },
+        {
+          "name": "Get User Volunteer Applications (/me/volunteers)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/me/volunteers", "host": ["{{baseUrl}}"], "path": ["api", "users", "me", "volunteers"] }
+          }
+        },
+        {
+          "name": "Get User Notifications (/me/notifications)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/me/notifications", "host": ["{{baseUrl}}"], "path": ["api", "users", "me", "notifications"] }
+          }
+        },
+        {
+          "name": "Get Unread Notifications Count (/me/notifications/unread-count)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/users/me/notifications/unread-count", "host": ["{{baseUrl}}"], "path": ["api", "users", "me", "notifications", "unread-count"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Organizations",
+      "item": [
+        {
+          "name": "Register Organization",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizationName\": \"CodeCrafters Foundation\",\n  \"registrationNumber\": \"REG-CC-2026-999\",\n  \"startDate\": \"2024-01-01\",\n  \"organizationAddress\": \"Financial District, Hyderabad\",\n  \"websiteUrl\": \"https://codecrafters.example.com\",\n  \"supportingDocument\": \"https://docs.example.com/cc-cert.pdf\",\n  \"profilePic\": \"https://example.com/cc.png\",\n  \"emailId\": \"contact@codecrafters.example.com\",\n  \"password\": \"Password@123\",\n  \"phoneNo\": \"9876543200\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/organizations", "host": ["{{baseUrl}}"], "path": ["api", "organizations"] }
+          }
+        },
+        {
+          "name": "Get Current Organization (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{orgToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizations/me", "host": ["{{baseUrl}}"], "path": ["api", "organizations", "me"] }
+          }
+        },
+        {
+          "name": "Get Organization By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/organizations/401", "host": ["{{baseUrl}}"], "path": ["api", "organizations", "401"] }
+          }
+        },
+        {
+          "name": "Get All Organizations (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizations", "host": ["{{baseUrl}}"], "path": ["api", "organizations"] }
+          }
+        },
+        {
+          "name": "Get Pending Organizations (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizations/pending", "host": ["{{baseUrl}}"], "path": ["api", "organizations", "pending"] }
+          }
+        },
+        {
+          "name": "Approve Organization (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizations/403/approve", "host": ["{{baseUrl}}"], "path": ["api", "organizations", "403", "approve"] }
+          }
+        },
+        {
+          "name": "Reject Organization (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Incomplete compliance documentation\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/organizations/403/reject", "host": ["{{baseUrl}}"], "path": ["api", "organizations", "403", "reject"] }
+          }
+        },
+        {
+          "name": "Delete Organization with Cascading Cancellation (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizations/401", "host": ["{{baseUrl}}"], "path": ["api", "organizations", "401"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Individual Organizers",
+      "item": [
+        {
+          "name": "Apply To Become Organizer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supportingDoc\": \"https://docs.example.com/identity-proof.pdf\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/organizers/apply", "host": ["{{baseUrl}}"], "path": ["api", "organizers", "apply"] }
+          }
+        },
+        {
+          "name": "Check Application Status (/me/status)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizers/me/status", "host": ["{{baseUrl}}"], "path": ["api", "organizers", "me", "status"] }
+          }
+        },
+        {
+          "name": "Get Pending Organizer Applications (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizers/pending", "host": ["{{baseUrl}}"], "path": ["api", "organizers", "pending"] }
+          }
+        },
+        {
+          "name": "Approve Organizer Application (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/organizers/303/approve", "host": ["{{baseUrl}}"], "path": ["api", "organizers", "303", "approve"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Events",
+      "item": [
+        {
+          "name": "Get All Approved Events",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/events", "host": ["{{baseUrl}}"], "path": ["api", "events"] }
+          }
+        },
+        {
+          "name": "Search Events (keyword & location)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/events/search?keyword=Tech&location=Hyderabad", "host": ["{{baseUrl}}"], "path": ["api", "events", "search"], "query": [{"key":"keyword","value":"Tech"},{"key":"location","value":"Hyderabad"}] }
+          }
+        },
+        {
+          "name": "Get Event By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/events/501", "host": ["{{baseUrl}}"], "path": ["api", "events", "501"] }
+          }
+        },
+        {
+          "name": "Create Event (Organizer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{orgToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cloud Native DevOps Summit\",\n  \"shortDescription\": \"Comprehensive DevOps and Kubernetes workshop\",\n  \"eventImage\": \"https://images.example.com/devops.jpg\",\n  \"location\": \"T-Hub, Hyderabad\",\n  \"startDateTime\": \"2026-12-15T09:00:00\",\n  \"endDateTime\": \"2026-12-15T18:00:00\",\n  \"registrationDeadline\": \"2026-12-14T23:59:59\",\n  \"capacity\": 150,\n  \"isPaid\": true,\n  \"amount\": 299.00,\n  \"serviceId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/events", "host": ["{{baseUrl}}"], "path": ["api", "events"] }
+          }
+        },
+        {
+          "name": "Get Available Seats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/events/501/available-seats", "host": ["{{baseUrl}}"], "path": ["api", "events", "501", "available-seats"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin Event Management",
+      "item": [
+        {
+          "name": "Get All Events (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/events", "host": ["{{baseUrl}}"], "path": ["api", "admin", "events"] }
+          }
+        },
+        {
+          "name": "Get Pending Events (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/events/pending", "host": ["{{baseUrl}}"], "path": ["api", "admin", "events", "pending"] }
+          }
+        },
+        {
+          "name": "Approve Event (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/events/507/approve", "host": ["{{baseUrl}}"], "path": ["api", "admin", "events", "507", "approve"] }
+          }
+        },
+        {
+          "name": "Reject Event (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejectionReason\": \"Insufficient venue safety confirmation\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/admin/events/508/reject", "host": ["{{baseUrl}}"], "path": ["api", "admin", "events", "508", "reject"] }
+          }
+        },
+        {
+          "name": "Event Statistics (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/events/statistics", "host": ["{{baseUrl}}"], "path": ["api", "admin", "events", "statistics"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Registrations",
+      "item": [
+        {
+          "name": "Register for Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/registrations/events/503", "host": ["{{baseUrl}}"], "path": ["api", "registrations", "events", "503"] }
+          }
+        },
+        {
+          "name": "Get My Registrations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/registrations/me", "host": ["{{baseUrl}}"], "path": ["api", "registrations", "me"] }
+          }
+        },
+        {
+          "name": "Cancel Registration",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/registrations/601", "host": ["{{baseUrl}}"], "path": ["api", "registrations", "601"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Volunteers",
+      "item": [
+        {
+          "name": "Apply As Volunteer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Experienced in crowd management and event tech setup\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/volunteers/events/504/apply", "host": ["{{baseUrl}}"], "path": ["api", "volunteers", "events", "504", "apply"] }
+          }
+        },
+        {
+          "name": "Get My Volunteer Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/volunteers/me", "host": ["{{baseUrl}}"], "path": ["api", "volunteers", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Reports",
+      "item": [
+        {
+          "name": "Submit Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{userToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Misleading ticket pricing listed for the event\",\n  \"imageUrl\": \"https://reports.example.com/ticket-error.jpg\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/reports", "host": ["{{baseUrl}}"], "path": ["api", "reports"] }
+          }
+        },
+        {
+          "name": "Get All Reports (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/reports", "host": ["{{baseUrl}}"], "path": ["api", "reports"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Admin Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/dashboard", "host": ["{{baseUrl}}"], "path": ["api", "admin", "dashboard"] }
+          }
+        },
+        {
+          "name": "Get Recent Activities",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/api/admin/recent-activities", "host": ["{{baseUrl}}"], "path": ["api", "admin", "recent-activities"] }
+          }
+        }
+      ]
+    }
+  ]
+}
